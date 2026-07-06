@@ -74,8 +74,44 @@ namespace AttendanceBarker
 
         private void timerClock_Tick(object sender, EventArgs e)
         {
+            //Update Date and Time
             lblDate.Text = DateTime.Now.ToString("dddd, MMMM dd, yyyy");
             lblTime.Text = DateTime.Now.ToString("hh:mm:ss tt");
+        }
+
+        private void timerFocus_Tick(object sender, EventArgs e)
+        {
+            //Clear and Focus cursor to txtID
+            txtID.Clear();
+            txtID.Focus();
+        }
+
+        private void txtID_TextChanged(object sender, EventArgs e)
+        {
+            //Restart timer every time the text changes
+            timerFocus.Stop();
+            timerFocus.Start();
+        }
+
+        private void txtID_Leave(object sender, EventArgs e)
+        {
+            //Focus back to txtID when it loses focus
+            txtID.Focus();
+        }
+
+        private void txtID_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Check if the character is a control character (like Backspace) or a digit
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                // Cancel the key press event if it's not a number
+                e.Handled = true;
+            }
+        }
+
+        private void btnOK_Click(object sender, EventArgs e)
+        {
+            ReadConfig.readConfig();
         }
     }
 }

@@ -56,9 +56,11 @@
             this.label5 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.lblDate = new System.Windows.Forms.Label();
             this.lblTime = new System.Windows.Forms.Label();
+            this.lblDate = new System.Windows.Forms.Label();
             this.timerClock = new System.Windows.Forms.Timer(this.components);
+            this.timerFocus = new System.Windows.Forms.Timer(this.components);
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.imgStudent)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.groupBox1.SuspendLayout();
@@ -76,6 +78,7 @@
             // 
             // imgStudent
             // 
+            this.imgStudent.ErrorImage = ((System.Drawing.Image)(resources.GetObject("imgStudent.ErrorImage")));
             this.imgStudent.Image = ((System.Drawing.Image)(resources.GetObject("imgStudent.Image")));
             this.imgStudent.InitialImage = null;
             this.imgStudent.Location = new System.Drawing.Point(10, 12);
@@ -137,11 +140,16 @@
             // 
             // txtID
             // 
-            this.txtID.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtID.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtID.Location = new System.Drawing.Point(16, 44);
+            this.txtID.MaxLength = 11;
             this.txtID.Name = "txtID";
             this.txtID.Size = new System.Drawing.Size(318, 31);
             this.txtID.TabIndex = 9;
+            this.txtID.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtID.TextChanged += new System.EventHandler(this.txtID_TextChanged);
+            this.txtID.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtID_KeyPress);
+            this.txtID.Leave += new System.EventHandler(this.txtID_Leave);
             // 
             // label6
             // 
@@ -262,6 +270,7 @@
             this.btnOK.TabIndex = 22;
             this.btnOK.Text = "OK";
             this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // btn0
             // 
@@ -347,17 +356,6 @@
             this.groupBox2.TabIndex = 28;
             this.groupBox2.TabStop = false;
             // 
-            // lblDate
-            // 
-            this.lblDate.AutoSize = true;
-            this.lblDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDate.Location = new System.Drawing.Point(27, 44);
-            this.lblDate.Name = "lblDate";
-            this.lblDate.Size = new System.Drawing.Size(587, 42);
-            this.lblDate.TabIndex = 29;
-            this.lblDate.Text = "SUNDAY, DECEMBER 31, 2026";
-            this.lblDate.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
             // lblTime
             // 
             this.lblTime.AutoSize = true;
@@ -369,11 +367,28 @@
             this.lblTime.Text = "00:00:00 AM";
             this.lblTime.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
+            // lblDate
+            // 
+            this.lblDate.AutoSize = true;
+            this.lblDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDate.Location = new System.Drawing.Point(27, 44);
+            this.lblDate.Name = "lblDate";
+            this.lblDate.Size = new System.Drawing.Size(587, 42);
+            this.lblDate.TabIndex = 29;
+            this.lblDate.Text = "SUNDAY, DECEMBER 31, 2026";
+            this.lblDate.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
             // timerClock
             // 
             this.timerClock.Enabled = true;
             this.timerClock.Interval = 1000;
             this.timerClock.Tick += new System.EventHandler(this.timerClock_Tick);
+            // 
+            // timerFocus
+            // 
+            this.timerFocus.Enabled = true;
+            this.timerFocus.Interval = 10000;
+            this.timerFocus.Tick += new System.EventHandler(this.timerFocus_Tick);
             // 
             // MainWindow
             // 
@@ -440,6 +455,8 @@
         private System.Windows.Forms.Label lblDate;
         private System.Windows.Forms.Label lblTime;
         private System.Windows.Forms.Timer timerClock;
+        private System.Windows.Forms.Timer timerFocus;
+        private System.Windows.Forms.Timer timer1;
     }
 }
 
