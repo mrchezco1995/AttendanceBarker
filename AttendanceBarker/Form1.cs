@@ -111,7 +111,20 @@ namespace AttendanceBarker
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            ReadConfig.readConfig();
+            // If a certain code is entered, ask if you want to exit the program, else, just continue.
+            if (txtID.Text == "000067")
+            {
+                DialogResult result = MessageBox.Show("Are you sure you want to exit the program?", "Exit Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (result == DialogResult.Yes)
+                {
+                    Application.Exit();
+                }
+            }
+            else
+            {
+                ReadConfig.readConfig();
+            }
+            
         }
     }
 }
