@@ -10,10 +10,15 @@ namespace AttendanceBarker
 {
     internal class ReadConfig
     {
-        public static void readConfig()
+        public string readMySql()
         {
             IConfiguration config = new ConfigurationBuilder().SetBasePath(AppDomain.CurrentDomain.BaseDirectory).AddIniFile("config.ini", optional: false, reloadOnChange: true).Build();
-            Debug.Write(config["Sample:Hello"]);
+            string conn =   "Server=" + config["MySQL:Server"] + 
+                            ";Port=" + config["MySQL:Port"] +
+                            ";Database=" + config["MySQL:Database"] + 
+                            ";Uid=" + config["MySQL:UserID"] + 
+                            ";Password=" + config["MySQL:Password"] + ";";
+            return conn;
         }
     }
 }

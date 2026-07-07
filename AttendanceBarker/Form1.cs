@@ -7,11 +7,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace AttendanceBarker
 {
     public partial class MainWindow : Form
     {
+        private MySqlConnection _pingConn; // Add as a private field in the form class
+
         public MainWindow()
         {
             InitializeComponent();
@@ -114,17 +117,61 @@ namespace AttendanceBarker
             // If a certain code is entered, ask if you want to exit the program, else, just continue.
             if (txtID.Text == "000067")
             {
-                DialogResult result = MessageBox.Show("Are you sure you want to exit the program?", "Exit Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                DialogResult result = MessageBox.Show("Are you sure you want to 6 ¯\\_(ツ)_/¯ 7 ?", "6 ¯\\_(ツ)_/¯ 7", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.Yes)
                 {
                     Application.Exit();
                 }
-            }
             else
             {
-                ReadConfig.readConfig();
+                
             }
             
+        }
+    }
+
+        private void timerSqlPing_Tick(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_pingConn == null)
+                    _pingConn = new MySqlConnection(new ReadConfig().readMySql());
+
+                if (_pingConn.State != ConnectionState.Open)
+                    _pingConn.Open();
+
+                // Lightweight server check - avoids creating a new connection each tick
+                using (var cmd = new MySqlCommand("SELECT 1", _pingConn))
+                {
+                    cmd.ExecuteScalar();
+                }
+
+                lblSqlStatus.Text = "Connected";
+                lblSqlStatus.ForeColor = Color.Green;
+            }
+            catch (Exception)
+            {
+                lblSqlStatus.Text = "Disconnected";
+                lblSqlStatus.ForeColor = Color.Red;
+
+                // Ensure we reset the connection so next tick will recreate it
+                if (_pingConn != null)
+                {
+                    try { _pingConn.Close(); _pingConn.Dispose(); } catch { }
+                    _pingConn = null;
+                }
+            }
+        }
+
+        // Dispose the persistent connection when the form closes
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (_pingConn != null)
+            {
+                try { _pingConn.Close(); _pingConn.Dispose(); } catch { }
+                _pingConn = null;
+            }
+            base.OnFormClosing(e);
         }
     }
 }

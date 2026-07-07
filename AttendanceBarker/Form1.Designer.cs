@@ -53,14 +53,14 @@
             this.btnClear = new System.Windows.Forms.Button();
             this.label3 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.label5 = new System.Windows.Forms.Label();
+            this.lblSqlStatus = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.lblTime = new System.Windows.Forms.Label();
             this.lblDate = new System.Windows.Forms.Label();
             this.timerClock = new System.Windows.Forms.Timer(this.components);
             this.timerFocus = new System.Windows.Forms.Timer(this.components);
-            this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.timerSqlPing = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.imgStudent)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.groupBox1.SuspendLayout();
@@ -315,14 +315,14 @@
             this.pictureBox1.TabIndex = 24;
             this.pictureBox1.TabStop = false;
             // 
-            // label5
+            // lblSqlStatus
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(12, 707);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(50, 13);
-            this.label5.TabIndex = 25;
-            this.label5.Text = "STATUS";
+            this.lblSqlStatus.AutoSize = true;
+            this.lblSqlStatus.Location = new System.Drawing.Point(12, 707);
+            this.lblSqlStatus.Name = "lblSqlStatus";
+            this.lblSqlStatus.Size = new System.Drawing.Size(50, 13);
+            this.lblSqlStatus.TabIndex = 25;
+            this.lblSqlStatus.Text = "STATUS";
             // 
             // groupBox1
             // 
@@ -390,6 +390,12 @@
             this.timerFocus.Interval = 10000;
             this.timerFocus.Tick += new System.EventHandler(this.timerFocus_Tick);
             // 
+            // timerSqlPing
+            // 
+            this.timerSqlPing.Enabled = true;
+            this.timerSqlPing.Interval = 10000;
+            this.timerSqlPing.Tick += new System.EventHandler(this.timerSqlPing_Tick);
+            // 
             // MainWindow
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -398,7 +404,7 @@
             this.ClientSize = new System.Drawing.Size(1008, 729);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.label5);
+            this.Controls.Add(this.lblSqlStatus);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.lblName);
@@ -449,14 +455,14 @@
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label lblSqlStatus;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Label lblDate;
         private System.Windows.Forms.Label lblTime;
         private System.Windows.Forms.Timer timerClock;
         private System.Windows.Forms.Timer timerFocus;
-        private System.Windows.Forms.Timer timer1;
+        private System.Windows.Forms.Timer timerSqlPing;
     }
 }
 
