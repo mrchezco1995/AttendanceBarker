@@ -1,5 +1,7 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -224,7 +226,7 @@ namespace AttendanceBarker
             // Implement the logic to handle student check-in/check-out here
             string sn, name, program;
             bool hasData = false;
-            string query = "SELECT lastname, firstname, program from students where studentnumber = @studentNumber";
+            string query = "SELECT lastname, firstname, program, image from students where studentnumber = @studentNumber";
 
             using (MySqlConnection conn = new MySqlConnection(new ReadConfig().readMySql()))
             {
@@ -244,6 +246,55 @@ namespace AttendanceBarker
                             lblName.Text = name;
                             lblProgram.Text = program;
                             hasData = true;
+
+                            // Check if the student has an image blob. If not, leave the PictureBox blank.
+                            if (!reader.IsDBNull(reader.GetOrdinal("image")))
+                            {
+                                try
+                                {
+                                    byte[] imgBytes = reader["image"] as byte[];
+                                    if (imgBytes != null && imgBytes.Length > 4)
+                                    {
+                                        bool isJpeg = (imgBytes[0] == 0xFF && imgBytes[1] == 0xD8);
+                                        bool isBmp = (imgBytes[0] == 0x42 && imgBytes[1] == 0x4D);
+
+                                        if (isJpeg || isBmp)
+                                        {
+                                            using (var ms = new MemoryStream(imgBytes))
+                                            {
+                                                using (var tmp = Image.FromStream(ms))
+                                                {
+                                                    imgStudent.Image = new Bitmap(tmp);
+                                                }
+                                            }
+                                        }
+                                        else
+                                        {
+                                            // Print the first 4 bytes as hex so we can identify the file type
+                                            string hexString = $"{imgBytes[0]:X2} {imgBytes[1]:X2} {imgBytes[2]:X2} {imgBytes[3]:X2}";
+                                            Debug.WriteLine($"Student {studentNumber} unrecognized format. Hex Header: {hexString}");
+                                            imgStudent.Image = null;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        // Empty or null blob
+                                        imgStudent.Image = null;
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    // If image decoding fails, clear the PictureBox and log the error
+                                    Debug.WriteLine($"Failed to load image for student {studentNumber}: {ex.Message}");
+                                    imgStudent.Image = null;
+                                }
+                            }
+                            else
+                            {
+                                // No image stored for this student — leave blank
+                                imgStudent.Image = null;
+                            }
+
                         }
                         else
                         {
