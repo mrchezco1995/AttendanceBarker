@@ -51,19 +51,20 @@
             this.btnOK = new System.Windows.Forms.Button();
             this.btn0 = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lblProgram = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblSqlStatus = new System.Windows.Forms.Label();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.grpStudentID = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.lblTime = new System.Windows.Forms.Label();
             this.lblDate = new System.Windows.Forms.Label();
             this.timerClock = new System.Windows.Forms.Timer(this.components);
             this.timerFocus = new System.Windows.Forms.Timer(this.components);
             this.timerSqlPing = new System.Windows.Forms.Timer(this.components);
+            this.lblInOut = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.imgStudent)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.groupBox1.SuspendLayout();
+            this.grpStudentID.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -295,15 +296,15 @@
             this.btnClear.UseVisualStyleBackColor = true;
             this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
-            // label3
+            // lblProgram
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(406, 228);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(93, 39);
-            this.label3.TabIndex = 23;
-            this.label3.Text = "BSIT";
+            this.lblProgram.AutoSize = true;
+            this.lblProgram.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblProgram.Location = new System.Drawing.Point(406, 228);
+            this.lblProgram.Name = "lblProgram";
+            this.lblProgram.Size = new System.Drawing.Size(93, 39);
+            this.lblProgram.TabIndex = 23;
+            this.lblProgram.Text = "BSIT";
             // 
             // pictureBox1
             // 
@@ -324,27 +325,28 @@
             this.lblSqlStatus.TabIndex = 25;
             this.lblSqlStatus.Text = "STATUS";
             // 
-            // groupBox1
+            // grpStudentID
             // 
-            this.groupBox1.Controls.Add(this.btnClear);
-            this.groupBox1.Controls.Add(this.txtID);
-            this.groupBox1.Controls.Add(this.label6);
-            this.groupBox1.Controls.Add(this.btn1);
-            this.groupBox1.Controls.Add(this.btnOK);
-            this.groupBox1.Controls.Add(this.btn2);
-            this.groupBox1.Controls.Add(this.btn0);
-            this.groupBox1.Controls.Add(this.btn3);
-            this.groupBox1.Controls.Add(this.btn4);
-            this.groupBox1.Controls.Add(this.btn9);
-            this.groupBox1.Controls.Add(this.btn5);
-            this.groupBox1.Controls.Add(this.btn8);
-            this.groupBox1.Controls.Add(this.btn6);
-            this.groupBox1.Controls.Add(this.btn7);
-            this.groupBox1.Location = new System.Drawing.Point(10, 368);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(350, 286);
-            this.groupBox1.TabIndex = 27;
-            this.groupBox1.TabStop = false;
+            this.grpStudentID.Controls.Add(this.btnClear);
+            this.grpStudentID.Controls.Add(this.txtID);
+            this.grpStudentID.Controls.Add(this.label6);
+            this.grpStudentID.Controls.Add(this.btn1);
+            this.grpStudentID.Controls.Add(this.btnOK);
+            this.grpStudentID.Controls.Add(this.btn2);
+            this.grpStudentID.Controls.Add(this.btn0);
+            this.grpStudentID.Controls.Add(this.btn3);
+            this.grpStudentID.Controls.Add(this.btn4);
+            this.grpStudentID.Controls.Add(this.btn9);
+            this.grpStudentID.Controls.Add(this.btn5);
+            this.grpStudentID.Controls.Add(this.btn8);
+            this.grpStudentID.Controls.Add(this.btn6);
+            this.grpStudentID.Controls.Add(this.btn7);
+            this.grpStudentID.Enabled = false;
+            this.grpStudentID.Location = new System.Drawing.Point(10, 368);
+            this.grpStudentID.Name = "grpStudentID";
+            this.grpStudentID.Size = new System.Drawing.Size(350, 286);
+            this.grpStudentID.TabIndex = 27;
+            this.grpStudentID.TabStop = false;
             // 
             // groupBox2
             // 
@@ -358,25 +360,23 @@
             // 
             // lblTime
             // 
-            this.lblTime.AutoSize = true;
             this.lblTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 72F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTime.Location = new System.Drawing.Point(16, 123);
+            this.lblTime.Location = new System.Drawing.Point(6, 130);
             this.lblTime.Name = "lblTime";
-            this.lblTime.Size = new System.Drawing.Size(598, 108);
+            this.lblTime.Size = new System.Drawing.Size(618, 101);
             this.lblTime.TabIndex = 30;
             this.lblTime.Text = "00:00:00 AM";
             this.lblTime.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lblDate
             // 
-            this.lblDate.AutoSize = true;
             this.lblDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDate.Location = new System.Drawing.Point(27, 44);
+            this.lblDate.Location = new System.Drawing.Point(6, 44);
             this.lblDate.Name = "lblDate";
-            this.lblDate.Size = new System.Drawing.Size(587, 42);
+            this.lblDate.Size = new System.Drawing.Size(618, 69);
             this.lblDate.TabIndex = 29;
             this.lblDate.Text = "SUNDAY, DECEMBER 31, 2026";
-            this.lblDate.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.lblDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // timerClock
             // 
@@ -396,17 +396,29 @@
             this.timerSqlPing.Interval = 10000;
             this.timerSqlPing.Tick += new System.EventHandler(this.timerSqlPing_Tick);
             // 
+            // lblInOut
+            // 
+            this.lblInOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblInOut.ForeColor = System.Drawing.Color.Red;
+            this.lblInOut.Location = new System.Drawing.Point(372, 285);
+            this.lblInOut.Name = "lblInOut";
+            this.lblInOut.Size = new System.Drawing.Size(624, 80);
+            this.lblInOut.TabIndex = 29;
+            this.lblInOut.Text = "OUT";
+            this.lblInOut.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // MainWindow
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightSteelBlue;
             this.ClientSize = new System.Drawing.Size(1008, 729);
+            this.Controls.Add(this.lblInOut);
             this.Controls.Add(this.groupBox2);
-            this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this.grpStudentID);
             this.Controls.Add(this.lblSqlStatus);
             this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.label3);
+            this.Controls.Add(this.lblProgram);
             this.Controls.Add(this.lblName);
             this.Controls.Add(this.lblStudentNumber);
             this.Controls.Add(this.label4);
@@ -421,10 +433,9 @@
             this.Text = "AttendanceBarker";
             ((System.ComponentModel.ISupportInitialize)(this.imgStudent)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
+            this.grpStudentID.ResumeLayout(false);
+            this.grpStudentID.PerformLayout();
             this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -453,16 +464,17 @@
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Button btn0;
         private System.Windows.Forms.Button btnClear;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblProgram;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label lblSqlStatus;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox grpStudentID;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Label lblDate;
         private System.Windows.Forms.Label lblTime;
         private System.Windows.Forms.Timer timerClock;
         private System.Windows.Forms.Timer timerFocus;
         private System.Windows.Forms.Timer timerSqlPing;
+        private System.Windows.Forms.Label lblInOut;
     }
 }
 
