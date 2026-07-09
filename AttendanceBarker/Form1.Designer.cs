@@ -31,7 +31,6 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainWindow));
             this.lblVersion = new System.Windows.Forms.Label();
-            this.imgStudent = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -52,7 +51,6 @@
             this.btn0 = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
             this.lblProgram = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblSqlStatus = new System.Windows.Forms.Label();
             this.grpStudentID = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
@@ -62,10 +60,12 @@
             this.timerFocus = new System.Windows.Forms.Timer(this.components);
             this.timerSqlPing = new System.Windows.Forms.Timer(this.components);
             this.lblInOut = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.imgStudent)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.imgStudent = new System.Windows.Forms.PictureBox();
             this.grpStudentID.SuspendLayout();
             this.groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.imgStudent)).BeginInit();
             this.SuspendLayout();
             // 
             // lblVersion
@@ -76,18 +76,6 @@
             this.lblVersion.Size = new System.Drawing.Size(328, 13);
             this.lblVersion.TabIndex = 0;
             this.lblVersion.Text = "AttendanceBarker - Made with <3 by @IAmPhantomNoah 🦊 - 2026";
-            // 
-            // imgStudent
-            // 
-            this.imgStudent.ErrorImage = ((System.Drawing.Image)(resources.GetObject("imgStudent.ErrorImage")));
-            this.imgStudent.Image = ((System.Drawing.Image)(resources.GetObject("imgStudent.Image")));
-            this.imgStudent.InitialImage = null;
-            this.imgStudent.Location = new System.Drawing.Point(10, 12);
-            this.imgStudent.Name = "imgStudent";
-            this.imgStudent.Size = new System.Drawing.Size(350, 350);
-            this.imgStudent.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.imgStudent.TabIndex = 2;
-            this.imgStudent.TabStop = false;
             // 
             // label1
             // 
@@ -149,6 +137,7 @@
             this.txtID.TabIndex = 9;
             this.txtID.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtID.TextChanged += new System.EventHandler(this.txtID_TextChanged);
+            this.txtID.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtID_KeyDown);
             this.txtID.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtID_KeyPress);
             this.txtID.Leave += new System.EventHandler(this.txtID_Leave);
             // 
@@ -306,16 +295,6 @@
             this.lblProgram.TabIndex = 23;
             this.lblProgram.Text = "BSIT";
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(884, 12);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(112, 83);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 24;
-            this.pictureBox1.TabStop = false;
-            // 
             // lblSqlStatus
             // 
             this.lblSqlStatus.AutoSize = true;
@@ -407,6 +386,28 @@
             this.lblInOut.Text = "OUT";
             this.lblInOut.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(884, 12);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(112, 83);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 24;
+            this.pictureBox1.TabStop = false;
+            // 
+            // imgStudent
+            // 
+            this.imgStudent.ErrorImage = global::AttendanceBarker.Properties.Resources.defaultpfp_furry;
+            this.imgStudent.Image = global::AttendanceBarker.Properties.Resources.defaultpfp_furry;
+            this.imgStudent.InitialImage = global::AttendanceBarker.Properties.Resources.defaultpfp_furry;
+            this.imgStudent.Location = new System.Drawing.Point(10, 12);
+            this.imgStudent.Name = "imgStudent";
+            this.imgStudent.Size = new System.Drawing.Size(350, 350);
+            this.imgStudent.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.imgStudent.TabIndex = 2;
+            this.imgStudent.TabStop = false;
+            // 
             // MainWindow
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -427,15 +428,17 @@
             this.Controls.Add(this.imgStudent);
             this.Controls.Add(this.lblVersion);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "MainWindow";
             this.Text = "AttendanceBarker";
-            ((System.ComponentModel.ISupportInitialize)(this.imgStudent)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.Load += new System.EventHandler(this.MainWindow_Load);
             this.grpStudentID.ResumeLayout(false);
             this.grpStudentID.PerformLayout();
             this.groupBox2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.imgStudent)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

@@ -89,6 +89,21 @@ namespace AttendanceBarker
             //Clear and Focus cursor to txtID
             txtID.Clear();
             txtID.Focus();
+
+            //Set image to default
+            imgStudent.Image = Properties.Resources.defaultpfp_furry;
+
+            //Clear Labels
+            lblStudentNumber.Text = string.Empty;
+            lblName.Text = string.Empty;
+            lblProgram.Text = string.Empty;
+
+            //Set In/Out Label to Ready 
+            lblInOut.Text = "READY";
+            lblInOut.ForeColor = Color.Blue;
+
+
+
         }
 
         private void txtID_TextChanged(object sender, EventArgs e)
@@ -130,6 +145,9 @@ namespace AttendanceBarker
                 // Call the CheckCardInput method with the entered ID
                 CheckCardInput(txtID.Text);
             }
+            // Clear the input after processing
+            txtID.Clear();
+            txtID.Focus();
         }
 
         private void timerSqlPing_Tick(object sender, EventArgs e)
@@ -371,6 +389,30 @@ namespace AttendanceBarker
 
             }
         }
+
+        private void txtID_KeyDown(object sender, KeyEventArgs e)
+        {
+            // If Enter key is pressed, trigger the OK button click event
+            if (e.KeyCode == Keys.Enter)
+            {
+                btnOK.PerformClick();
+                e.Handled = true; // Mark the event as handled
+                e.SuppressKeyPress = true; // Prevent the ding sound)
+            }
+        }
+
+        private void MainWindow_Load(object sender, EventArgs e)
+        {
+            //Make the window full screen and topmost
+
+            //Remove the title bar and borders
+            this.FormBorderStyle = FormBorderStyle.None;
+
+            //Maximize the window to full screen
+            this.WindowState = FormWindowState.Maximized;
+
+            //Make it topmost
+            this.TopMost = true;
+        }
     }
 }
-
